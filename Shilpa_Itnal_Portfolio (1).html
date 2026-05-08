@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shilpa Mahantesh Itnal — Data Analyst Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#020b18;--s1:#051525;--s2:#071d30;--s3:#0a2540;
+  --acc:#38bdf8;--acc2:#818cf8;--acc3:#34d399;--gld:#f59e0b;
+  --t1:#f4f4ff;--t2:#7ab8d4;--t3:#2a5a7a;
+  --border:rgba(56,189,248,0.1);
+}
+html{scroll-behavior:smooth}
+body{background:linear-gradient(160deg,#020b18 0%,#051a30 40%,#020b18 100%);min-height:100vh;background-attachment:fixed;color:var(--t1);font-family:"Inter",sans-serif;font-size:15px;line-height:1.6;overflow-x:hidden}
+
+#cursor{position:fixed;width:10px;height:10px;background:var(--acc);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);mix-blend-mode:screen}
+#cursor-ring{position:fixed;width:38px;height:38px;border:1.5px solid rgba(56,189,248,0.5);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width 0.15s,height 0.15s,border-color 0.15s;mix-blend-mode:screen}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1.2rem 2.5rem;display:flex;justify-content:space-between;align-items:center;transition:all 0.3s}
+nav.scrolled{background:rgba(2,11,24,0.92);backdrop-filter:blur(24px);border-bottom:1px solid var(--border)}
+.nav-logo{font-family:"Syne",sans-serif;font-weight:800;font-size:1.15rem;background:linear-gradient(135deg,#fff 30%,var(--acc));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.nav-links{display:flex;gap:2rem;align-items:center}
+.nav-links a{color:var(--t2);font-size:13px;text-decoration:none;letter-spacing:0.04em;text-transform:uppercase;transition:color 0.2s}
+.nav-links a:hover{color:var(--t1)}
+.nav-pill{background:linear-gradient(135deg,var(--acc),var(--acc2))!important;color:#fff!important;padding:8px 20px!important;border-radius:100px;font-size:12px!important;transition:all 0.2s!important}
+.nav-pill:hover{box-shadow:0 8px 28px rgba(56,189,248,0.4);transform:translateY(-1px)}
+
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr;gap:3rem;align-items:center;padding:7rem 5rem 4rem;position:relative;overflow:hidden;max-width:800px;margin:0 auto}
+.orb{position:fixed;border-radius:50%;filter:blur(110px);pointer-events:none;z-index:0}
+.o1{width:600px;height:600px;background:radial-gradient(circle,rgba(56,189,248,0.14),transparent 70%);top:-150px;right:-150px}
+.o2{width:450px;height:450px;background:radial-gradient(circle,rgba(129,140,248,0.08),transparent 70%);bottom:-100px;left:-100px}
+
+.badge{display:inline-flex;align-items:center;gap:8px;background:rgba(56,189,248,0.1);border:1px solid rgba(56,189,248,0.25);border-radius:100px;padding:6px 18px 6px 10px;margin-bottom:1.75rem;animation:fadeUp 0.7s ease both}
+.bdot{width:8px;height:8px;border-radius:50%;background:var(--acc3);animation:pulse 2s infinite;flex-shrink:0}
+.btxt{font-size:12px;color:var(--acc);letter-spacing:0.08em;text-transform:uppercase}
+
+h1.hero-title{font-family:"Syne",sans-serif;font-size:clamp(2.8rem,5.5vw,5rem);font-weight:800;line-height:0.95;letter-spacing:-0.04em;margin-bottom:1.5rem;animation:fadeUp 0.7s 0.1s ease both}
+.outline{-webkit-text-stroke:1.5px rgba(56,189,248,0.35);-webkit-text-fill-color:transparent}
+.grad{background:linear-gradient(135deg,var(--acc) 0%,var(--acc2) 50%,var(--acc3) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+
+.hero-desc{max-width:460px;color:var(--t2);font-size:0.93rem;margin-bottom:2rem;animation:fadeUp 0.7s 0.2s ease both;line-height:1.72}
+.cta{display:flex;gap:12px;flex-wrap:wrap;animation:fadeUp 0.7s 0.3s ease both}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 26px;border-radius:100px;font-size:14px;font-weight:500;cursor:pointer;border:none;font-family:"Inter",sans-serif;text-decoration:none;transition:all 0.25s}
+.btn-p{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff}
+.btn-p:hover{box-shadow:0 0 40px rgba(56,189,248,0.5);transform:translateY(-2px)}
+.btn-s{background:transparent;color:var(--t2);border:1px solid var(--border)}
+.btn-s:hover{border-color:rgba(56,189,248,0.4);color:var(--t1);background:rgba(56,189,248,0.06)}
+
+
+.hero-right{display:flex;justify-content:center;align-items:center;position:relative;z-index:2}
+.photo-wrap{position:relative;width:230px;height:265px;animation:fadeUp 0.7s 0.15s ease both}
+.photo-glow{position:absolute;inset:-18px;border-radius:50%;background:radial-gradient(circle,rgba(56,189,248,0.18),transparent 65%);animation:glowPulse 3s ease-in-out infinite}
+.photo-ring1{position:absolute;inset:-10px;border-radius:26px;border:1px solid rgba(56,189,248,0.22);animation:spin 14s linear infinite}
+.photo-ring2{position:absolute;inset:-20px;border-radius:34px;border:1px dashed rgba(250,108,142,0.15);animation:spin 22s linear infinite reverse}
+.photo-img{width:100%;height:100%;border-radius:20px;object-fit:cover;object-position:center top;position:relative;z-index:2;border:2px solid rgba(56,189,248,0.18);box-shadow:0 24px 60px rgba(0,0,0,0.7),0 0 50px rgba(56,189,248,0.1)}
+.photo-badge{position:absolute;bottom:-14px;left:50%;transform:translateX(-50%);background:var(--s2);border:1px solid var(--border);border-radius:100px;padding:7px 16px;display:flex;align-items:center;gap:7px;z-index:3;white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,0.5)}
+.pb-dot{width:7px;height:7px;border-radius:50%;background:var(--acc3);animation:pulse 2s infinite}
+.pb-txt{font-size:11px;color:var(--t1);font-weight:500}
+
+.social-strip{display:flex;gap:9px;margin-top:1.75rem;animation:fadeUp 0.7s 0.4s ease both;flex-wrap:wrap}
+.soc-btn{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:8px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);color:var(--t2);font-size:12px;text-decoration:none;transition:all 0.2s;cursor:pointer}
+.soc-btn:hover{background:rgba(56,189,248,0.08);border-color:rgba(56,189,248,0.3);color:var(--t1)}
+
+.mq-wrap{padding:1.75rem 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);overflow:hidden}
+.mq-track{display:flex;gap:3rem;animation:marquee 22s linear infinite;white-space:nowrap}
+.mq-item{display:flex;align-items:center;gap:8px;color:var(--t3);font-size:12px;letter-spacing:0.08em;text-transform:uppercase;flex-shrink:0}
+.mq-dot{width:4px;height:4px;border-radius:50%;background:var(--acc);flex-shrink:0}
+
+.stats-wrap{max-width:980px;margin:0 auto;padding:4rem 2rem}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:14px;overflow:hidden}
+.stat{background:var(--s1);padding:1.75rem 1.25rem;text-align:center;transition:background 0.3s}
+.stat:hover{background:var(--s2)}
+.stat-n{font-family:"Syne",sans-serif;font-size:2.6rem;font-weight:800;letter-spacing:-0.04em;background:linear-gradient(135deg,#fff,var(--acc));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.stat-l{font-size:11px;color:var(--t3);text-transform:uppercase;letter-spacing:0.1em;margin-top:5px}
+
+section.sec{max-width:980px;margin:0 auto;padding:3.5rem 2rem}
+.sh{display:flex;align-items:center;gap:1rem;margin-bottom:2.5rem}
+.sn{font-family:"Syne",sans-serif;font-size:11px;color:var(--acc);letter-spacing:0.15em;text-transform:uppercase;opacity:0.6}
+.sl{flex:1;height:1px;background:var(--border)}
+.st{font-family:"Syne",sans-serif;font-size:2rem;font-weight:800;letter-spacing:-0.03em;margin-bottom:2.25rem}
+
+.sk-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+.sk-card{background:var(--s1);border:1px solid var(--border);border-radius:14px;padding:1.5rem;transition:all 0.3s}
+.sk-card:hover{border-color:rgba(56,189,248,0.22);box-shadow:0 0 30px rgba(56,189,248,0.04)}
+.sk-head{display:flex;align-items:center;gap:9px;margin-bottom:1.1rem}
+.sk-ico{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px}
+.sk-name{font-family:"Syne",sans-serif;font-size:13px;font-weight:700}
+.sk-items{display:flex;flex-direction:column;gap:11px}
+.sk-item{display:flex;flex-direction:column;gap:4px}
+.sk-row{display:flex;justify-content:space-between}
+.sk-lbl{font-size:12px;color:var(--t2)}.sk-pct{font-size:11px;color:var(--t3)}
+.sk-bar{height:3px;background:rgba(255,255,255,0.05);border-radius:2px;overflow:hidden}
+.sk-fill{height:100%;border-radius:2px;width:0;transition:width 1.3s cubic-bezier(0.4,0,0.2,1)}
+
+.proj-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+.proj{background:var(--s1);border:1px solid var(--border);border-radius:14px;overflow:hidden;transition:all 0.35s}
+.proj:hover{transform:translateY(-4px);border-color:rgba(56,189,248,0.28);box-shadow:0 20px 50px rgba(0,0,0,0.5)}
+.proj.wide{grid-column:1/-1}
+.proj-bar{height:3px}
+.proj-body{padding:1.5rem}
+.proj-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:0.9rem}
+.ptag{font-size:10px;padding:3px 9px;border-radius:5px;text-transform:uppercase;letter-spacing:0.05em;font-weight:500}
+.proj-title{font-family:"Syne",sans-serif;font-size:1.1rem;font-weight:700;margin-bottom:0.4rem;letter-spacing:-0.02em}
+.proj-txt{font-size:12.5px;color:var(--t2);line-height:1.62;margin-bottom:0.9rem}
+.proj-list{list-style:none;display:flex;flex-direction:column;gap:5px;padding-bottom:0.5rem}
+.proj-list li{font-size:12px;color:var(--t3);padding-left:1.1rem;position:relative;line-height:1.5}
+.proj-list li::before{content:"";position:absolute;left:0;top:7px;width:4px;height:4px;border-radius:50%;background:var(--acc);opacity:0.5}
+.proj-chips{padding:0.85rem 1.5rem;border-top:1px solid var(--border);display:flex;gap:6px;flex-wrap:wrap}
+.chip{font-size:10.5px;color:var(--t3);background:var(--s2);padding:3px 9px;border-radius:5px;border:1px solid var(--border)}
+
+.about-wrap{display:grid;grid-template-columns:1fr 1.7fr;gap:2.5rem;align-items:start}
+.acard{background:var(--s1);border:1px solid var(--border);border-radius:14px;padding:1.75rem;text-align:center;margin-bottom:1.1rem;overflow:hidden;position:relative}
+.acard::before{content:"";position:absolute;top:0;left:0;right:0;height:70px;background:linear-gradient(180deg,rgba(124,108,250,0.07),transparent)}
+.aphoto-wrap{width:80px;height:80px;border-radius:50%;margin:0 auto 0.9rem;position:relative;z-index:1}
+.aphoto-ring{position:absolute;inset:-3px;border-radius:50%;background:linear-gradient(135deg,var(--acc),var(--acc2),var(--acc3));padding:3px}
+.aphoto-inner{width:100%;height:100%;border-radius:50%;overflow:hidden;background:var(--s2)}
+.aphoto-inner img{width:100%;height:100%;object-fit:cover;object-position:center top}
+.aname{font-family:"Syne",sans-serif;font-size:1rem;font-weight:700;margin-bottom:3px}
+.arole{font-size:11px;color:var(--acc);text-transform:uppercase;letter-spacing:0.09em;margin-bottom:1.25rem}
+.ainfo{display:flex;flex-direction:column}
+.arow{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);font-size:12px}
+.akey{color:var(--t3)}.aval{color:var(--t1)}
+.langs{display:flex;gap:9px;margin-top:1.1rem}
+.lp{background:var(--s2);border:1px solid var(--border);border-radius:9px;padding:9px 12px;flex:1;text-align:center}
+.ln{font-size:12.5px;font-weight:500;margin-bottom:2px}.ll{font-size:11px;color:var(--t3)}
+.atxt p{color:var(--t2);font-size:13px;line-height:1.76;margin-bottom:1.15rem}
+.atags{display:flex;flex-wrap:wrap;gap:7px;margin-top:1.25rem}
+.atag{background:var(--s2);border:1px solid var(--border);border-radius:7px;padding:7px 13px;font-size:11.5px;color:var(--t2)}
+
+.ct-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
+.ct-card{background:var(--s1);border:1px solid var(--border);border-radius:13px;padding:1.4rem;display:flex;align-items:flex-start;gap:0.9rem;transition:all 0.3s;cursor:pointer}
+.ct-card:hover{border-color:rgba(56,189,248,0.28);background:var(--s2)}
+.ct-ico{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+.ct-lbl{font-size:11px;color:var(--t3);text-transform:uppercase;letter-spacing:0.09em;margin-bottom:4px}
+.ct-val{font-size:13px;color:var(--t1);font-weight:500;word-break:break-all}
+.ct-sub{font-size:11px;color:var(--t3);margin-top:3px}
+
+footer{border-top:1px solid var(--border);padding:2rem;text-align:center;font-size:12px;color:var(--t3)}
+footer b{color:var(--acc)}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity 0.7s ease,transform 0.7s ease}
+.reveal.in{opacity:1;transform:translateY(0)}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.5;transform:scale(0.8)}}
+@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes glowPulse{0%,100%{opacity:0.5}50%{opacity:1}}
+
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:#000}::-webkit-scrollbar-thumb{background:var(--acc);border-radius:2px}
+
+@media(max-width:768px){
+  .hero{grid-template-columns:1fr;padding:6rem 1.5rem 3rem;text-align:center;gap:2rem}
+  .hero-right{order:-1}.photo-wrap{width:170px;height:200px}
+  .cta,.social-strip{justify-content:center}
+  .stats-grid,.sk-grid,.proj-grid,.about-wrap,.ct-grid{grid-template-columns:1fr}
+  .proj.wide{grid-column:auto}
+  nav{padding:1rem 1.25rem}.nav-links{gap:1rem}
+}
+</style>
+</head>
+<body>
+
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+<div class="orb o1"></div><div class="orb o2"></div>
+
+<nav id="nav">
+  <div class="nav-logo">SI</div>
+  <div class="nav-links">
+    <a href="#skills">Skills</a>
+    <a href="#work">Work</a>
+    <a href="#about">About</a>
+    <a href="#contact" class="nav-pill">Hire Me</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div style="overflow:hidden">
+<div class="hero">
+  <div style="position:relative;z-index:2">
+    <div class="badge"><span class="bdot"></span><span class="btxt">Available · Data Analyst · Bengaluru</span></div>
+    <h1 class="hero-title">
+      <span style="display:block">Shilpa</span>
+      <span style="display:block" class="outline">Mahantesh</span>
+      <span style="display:block" class="grad">Itnal</span>
+    </h1>
+    <p class="hero-desc">Fresher building end-to-end analytics solutions — interactive Power BI dashboards, ML-powered fraud detection, and deep learning stock predictors.</p>
+    <div class="cta">
+      <button class="btn btn-p" onclick="document.getElementById('work').scrollIntoView({behavior:'smooth'})">✦ View My Work</button>
+      <button class="btn btn-s" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get In Touch →</button>
+    </div>
+    <div class="social-strip">
+      <a class="soc-btn" href="https://github.com/Shilpa-itnal" target="_blank">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.17 6.839 9.49.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.342-3.369-1.342-.454-1.155-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836c.85.004 1.705.115 2.504.337 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.202 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.167 22 16.418 22 12c0-5.523-4.477-10-10-10z"/></svg>
+        GitHub
+      </a>
+      <a class="soc-btn" href="https://linkedin.com/in/shilpa-itnal-7798a530b" target="_blank">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        LinkedIn
+      </a>
+      <a class="soc-btn" href="mailto:shilpaitnal897@gmail.com">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        Email
+      </a>
+    </div>
+  </div>
+  </div>
+</div>
+</div>
+</div>
+
+<!-- MARQUEE -->
+<div class="mq-wrap">
+  <div class="mq-track" id="mq"></div>
+</div>
+
+<!-- STATS -->
+<div class="stats-wrap reveal">
+  <div class="stats-grid">
+    <div class="stat"><div class="stat-n" data-t="4">0</div><div class="stat-l">Projects Built</div></div>
+    <div class="stat"><div class="stat-n" data-t="6">0</div><div class="stat-l">Tools Mastered</div></div>
+    <div class="stat"><div class="stat-n" data-t="3">0</div><div class="stat-l">ML Models</div></div>
+    <div class="stat"><div class="stat-n" data-t="140">0</div><div class="stat-l">Execs Analyzed</div></div>
+  </div>
+</div>
+
+<!-- SKILLS -->
+<section class="sec" id="skills">
+  <div class="sh reveal"><span class="sn">01</span><div class="sl"></div></div>
+  <div class="st reveal">Technical Stack</div>
+  <div class="sk-grid">
+    <div class="sk-card reveal">
+      <div class="sk-head"><div class="sk-ico" style="background:rgba(56,189,248,0.12)">📊</div><span class="sk-name">Visualization & BI</span></div>
+      <div class="sk-items">
+        <div class="sk-item"><div class="sk-row"><span class="sk-lbl">Power BI</span><span class="sk-pct">90%</span></div><div class="sk-bar"><div class="sk-fill" data-w="90" style="background:linear-gradient(90deg,var(--acc),var(--acc2))"></div></div></div>
+        <div class="sk-item"><div class="sk-row"><span class="sk-lbl">Tableau</span><span class="sk-pct">80%</span></div><div class="sk-bar"><div class="sk-fill" data-w="80" style="background:linear-gradient(90deg,var(--acc),var(--acc2))"></div></div></div>
+        <div class="sk-item"><div class="sk-row"><span class="sk-lbl">Microsoft Excel</span><span class="sk-pct">88%</span></div><div class="sk-bar"><div class="sk-fill" data-w="88" style="background:linear-gradient(90deg,var(--acc),var(--acc2))"></div></div></div>
+      </div>
+    </div>
+    <div class="sk-card reveal">
+      <div class="sk-head"><div class="sk-ico" style="background:rgba(108,250,188,0.1)">🗄️</div><span class="sk-name">Databases & SQL</span></div>
+      <div class="sk-items">
+        <div class="sk-item"><div class="sk-row"><span class="sk-lbl">MySQL</span><span class="sk-pct">85%</span></div><div class="sk-bar"><div class="sk-fill" data-w="85" style="background:linear-gradient(90deg,var(--acc3),#00d2ff)"></div></div></div>
+        <div class="sk-item"><div class="sk-row"><span class="sk-lbl">SQLite</span><span class="sk-pct">80%</span></div><div class="sk-bar"><div class="sk-fill" data-w="80" style="background:linear-gradient(90deg,var(--acc3),#00d2ff)"></div></div></div>
+        <div class="sk-item"><div class="sk-row"><span class="sk-lbl">Advanced SQL</span><span class="sk-pct">82%</span></div><div class="sk-bar"><div class="sk-fill" data-w="82" style="background:linear-gradient(90deg,var(--acc3),#00d2ff)"></div></div></div>
+      </div>
+    </div>
+    <div class="sk-card reveal">
+      <div class="sk-head"><div class="sk-ico" style="background:rgba(245,158,11,0.1)">🐍</div><span class="sk-name">Programming</span></div>
+      <div class="sk-items">
+        <div class="sk-item"><div class="sk-row"><span class="sk-lbl">Python</span><span class="sk-pct">85%</span></div><div class="sk-bar"><div class="sk-fill" data-w="85" style="background:linear-gradient(90deg,var(--gld),var(--acc2))"></div></div></div>
+        <div class="sk-item"><div class="sk-row"><span class="sk-lbl">Flask</span><span class="sk-pct">75%</span></div><div class="sk-bar"><div class="sk-fill" data-w="75" style="background:linear-gradient(90deg,var(--gld),var(--acc2))"></div></div></div>
+        <div class="sk-item"><div class="sk-row"><span class="sk-lbl">Pandas / NumPy</span><span class="sk-pct">78%</span></div><div class="sk-bar"><div class="sk-fill" data-w="78" style="background:linear-gradient(90deg,var(--gld),var(--acc2))"></div></div></div>
+      </div>
+    </div>
+    <div class="sk-card reveal">
+      <div class="sk-head"><div class="sk-ico" style="background:rgba(129,140,248,0.1)">🤖</div><span class="sk-name">Machine Learning</span></div>
+      <div class="sk-items">
+        <div class="sk-item"><div class="sk-row"><span class="sk-lbl">LSTM / Deep Learning</span><span class="sk-pct">75%</span></div><div class="sk-bar"><div class="sk-fill" data-w="75" style="background:linear-gradient(90deg,var(--acc2),var(--acc))"></div></div></div>
+        <div class="sk-item"><div class="sk-row"><span class="sk-lbl">Random Forest / Regression</span><span class="sk-pct">78%</span></div><div class="sk-bar"><div class="sk-fill" data-w="78" style="background:linear-gradient(90deg,var(--acc2),var(--acc))"></div></div></div>
+        <div class="sk-item"><div class="sk-row"><span class="sk-lbl">NLP Sentiment Analysis</span><span class="sk-pct">70%</span></div><div class="sk-bar"><div class="sk-fill" data-w="70" style="background:linear-gradient(90deg,var(--acc2),var(--acc))"></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="sec" id="work" style="padding-top:1.5rem">
+  <div class="sh reveal"><span class="sn">02</span><div class="sl"></div></div>
+  <div class="st reveal">Featured Projects</div>
+  <div class="proj-grid">
+    <div class="proj wide reveal">
+      <div class="proj-bar" style="background:linear-gradient(90deg,var(--acc),var(--acc2),var(--acc3))"></div>
+      <div class="proj-body">
+        <div class="proj-tags">
+          <span class="ptag" style="background:rgba(56,189,248,0.12);color:var(--acc)">Featured</span>
+          <span class="ptag" style="background:rgba(108,250,188,0.1);color:var(--acc3)">SQL</span>
+          <span class="ptag" style="background:rgba(129,140,248,0.1);color:var(--acc2)">Power BI</span>
+          <span class="ptag" style="background:rgba(245,158,11,0.1);color:var(--gld)">Excel</span>
+        </div>
+        <div class="proj-title">Customer Analytics Dashboard</div>
+        <p class="proj-txt">End-to-end Power BI dashboard with RFM segmentation, KPI tracking, and product performance insights on a real-world superstore dataset.</p>
+        <ul class="proj-list">
+          <li>Executive KPI overview — Total Sales, Profit, Orders, AOV with region-wise breakdowns</li>
+          <li>RFM segmentation to identify high-value and repeat customer groups</li>
+          <li>Product Performance page surfacing loss-makers despite high sales volumes</li>
+          <li>Advanced SQL with GROUP BY, JOINs, CTEs, subqueries, and window functions</li>
+        </ul>
+      </div>
+      <div class="proj-chips"><span class="chip">KPI Tracking</span><span class="chip">RFM Analysis</span><span class="chip">Customer Segmentation</span></div>
+    </div>
+    <div class="proj reveal">
+      <div class="proj-bar" style="background:linear-gradient(90deg,var(--gld),var(--acc2))"></div>
+      <div class="proj-body">
+        <div class="proj-tags">
+          <span class="ptag" style="background:rgba(245,158,11,0.1);color:var(--gld)">Python</span>
+          <span class="ptag" style="background:rgba(129,140,248,0.1);color:var(--acc2)">Flask</span>
+          <span class="ptag" style="background:rgba(108,250,188,0.1);color:var(--acc3)">ML</span>
+        </div>
+        <div class="proj-title">FraudGuard AI</div>
+        <p class="proj-txt">ML-based fraud detection with real-time probability scoring and Low / Medium / High risk classification.</p>
+        <ul class="proj-list">
+          <li>CSV upload + manual prediction for bulk and real-time analysis</li>
+          <li>OTP verification for high-risk transactions</li>
+          <li>SQLite audit trail for transaction history</li>
+        </ul>
+      </div>
+      <div class="proj-chips"><span class="chip">Fraud Detection</span><span class="chip">Risk Scoring</span></div>
+    </div>
+    <div class="proj reveal">
+      <div class="proj-bar" style="background:linear-gradient(90deg,var(--acc3),#00d2ff)"></div>
+      <div class="proj-body">
+        <div class="proj-tags">
+          <span class="ptag" style="background:rgba(108,250,188,0.1);color:var(--acc3)">LSTM</span>
+          <span class="ptag" style="background:rgba(0,210,255,0.1);color:#00d2ff">NLP</span>
+          <span class="ptag" style="background:rgba(56,189,248,0.1);color:var(--acc)">Python</span>
+        </div>
+        <div class="proj-title">Stock Market Predictor</div>
+        <p class="proj-txt">Full-stack prediction system with deep learning, RSI indicators, and news sentiment analysis.</p>
+        <ul class="proj-list">
+          <li>LSTM vs Linear Regression vs Random Forest comparison</li>
+          <li>RSI and Moving Averages for Buy/Sell recommendations</li>
+          <li>NLP sentiment from headlines; MAE &amp; RMSE evaluated</li>
+        </ul>
+      </div>
+      <div class="proj-chips"><span class="chip">Deep Learning</span><span class="chip">Time Series</span></div>
+    </div>
+    <div class="proj reveal">
+      <div class="proj-bar" style="background:linear-gradient(90deg,#a8edea,var(--acc))"></div>
+      <div class="proj-body">
+        <div class="proj-tags">
+          <span class="ptag" style="background:rgba(168,237,234,0.1);color:#a8edea">Excel</span>
+          <span class="ptag" style="background:rgba(56,189,248,0.1);color:var(--acc)">Dashboard</span>
+        </div>
+        <div class="proj-title">Sales Performance Dashboard</div>
+        <p class="proj-txt">Interactive Excel dashboard analyzing 140+ executives across 8 regional territories.</p>
+        <ul class="proj-list">
+          <li>Pivot tables, slicers, dynamic bar/pie/line charts</li>
+          <li>Target achievement tracking with top/underperformer ID</li>
+          <li>Executive-ready UI with graphics and hover effects</li>
+        </ul>
+      </div>
+      <div class="proj-chips"><span class="chip">140+ Execs</span><span class="chip">8 Regions</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="sec" id="about" style="padding-top:1.5rem">
+  <div class="sh reveal"><span class="sn">03</span><div class="sl"></div></div>
+  <div class="st reveal">About Me</div>
+  <div class="about-wrap reveal">
+    <div>
+      <div class="acard">
+        <div style="width:76px;height:76px;border-radius:50%;background:linear-gradient(135deg,var(--acc),var(--acc2));display:flex;align-items:center;justify-content:center;font-family:Syne,sans-serif;font-size:1.5rem;font-weight:800;color:#fff;margin:0 auto 0.9rem">SI</div>
+        <div class="aname">Shilpa M. Itnal</div>
+        <div class="arole">Data Analyst · Fresher</div>
+        <div class="ainfo">
+          <div class="arow"><span class="akey">Location</span><span class="aval">Belagavi, Karnataka</span></div>
+          <div class="arow"><span class="akey">Degree</span><span class="aval">BE Engineering 2026</span></div>
+          <div class="arow"><span class="akey">Status</span><span class="aval" style="color:var(--acc3)">● Open to Work</span></div>
+          <div class="arow"><span class="akey">GitHub</span><span class="aval" style="color:var(--acc)">Shilpa-itnal</span></div>
+        </div>
+      </div>
+      <div class="langs">
+        <div class="lp"><div class="ln">Kannada</div><div class="ll">Native</div></div>
+        <div class="lp"><div class="ln">English</div><div class="ll">Professional</div></div>
+      </div>
+    </div>
+    <div class="atxt">
+      <p>I am a detail-oriented data analyst with a passion for transforming complex datasets into clear, actionable business insights. My journey started with SQL and Excel, and has grown into full-stack ML applications and interactive BI dashboards.</p>
+      <p>Four end-to-end projects covering customer analytics, fraud detection, stock market prediction, and sales performance — each delivered as production-ready applications.</p>
+      <p>Actively seeking an entry-level Data Analyst role in Bengaluru to leverage Power BI, Python, SQL, and machine learning for real business impact.</p>
+      <div class="atags">
+        <span class="atag">RFM Analysis</span><span class="atag">KPI Dashboards</span><span class="atag">Fraud Detection</span><span class="atag">Deep Learning</span><span class="atag">NLP</span><span class="atag">Risk Scoring</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="sec" id="contact" style="padding-top:1.5rem">
+  <div class="sh reveal"><span class="sn">04</span><div class="sl"></div></div>
+  <div class="st reveal">Let's Connect</div>
+  <p class="reveal" style="color:var(--t2);font-size:13.5px;margin-bottom:2rem;margin-top:-1.75rem">Open to full-time Data Analyst roles in Bengaluru and remote positions.</p>
+  <div class="ct-grid reveal">
+    <div class="ct-card" onclick="window.location='tel:8951797605'">
+      <div class="ct-ico" style="background:rgba(56,189,248,0.1)">📱</div>
+      <div><div class="ct-lbl">Phone</div><div class="ct-val">8951797605</div><div class="ct-sub">Mon–Sat, 9am–6pm IST</div></div>
+    </div>
+    <div class="ct-card" onclick="window.location='mailto:shilpaitnal897@gmail.com'">
+      <div class="ct-ico" style="background:rgba(245,158,11,0.1)">✉️</div>
+      <div><div class="ct-lbl">Email</div><div class="ct-val">shilpaitnal897@gmail.com</div><div class="ct-sub">Replies within 24 hours</div></div>
+    </div>
+    <div class="ct-card" onclick="window.open('https://linkedin.com/in/shilpa-itnal-7798a530b')">
+      <div class="ct-ico" style="background:rgba(0,119,181,0.12)">🔗</div>
+      <div><div class="ct-lbl">LinkedIn</div><div class="ct-val">shilpa-itnal-7798a530b</div><div class="ct-sub">Connect for opportunities</div></div>
+    </div>
+    <div class="ct-card" onclick="window.open('https://github.com/Shilpa-itnal')">
+      <div class="ct-ico" style="background:rgba(255,255,255,0.05)">🐙</div>
+      <div><div class="ct-lbl">GitHub</div><div class="ct-val">github.com/Shilpa-itnal</div><div class="ct-sub">View all projects & code</div></div>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:2.5rem" class="reveal">
+    <a href="mailto:shilpaitnal897@gmail.com" class="btn btn-p" style="font-size:15px;padding:15px 42px">✉ Send Me an Email</a>
+  </div>
+</section>
+
+<footer>
+  <p>Crafted by <b>Shilpa Mahantesh Itnal</b> · Data Analyst Portfolio · 2026</p>
+  <p style="margin-top:6px;color:var(--t3)">BE Engineering · SGBalekundri Engineering College, Belagavi</p>
+  <div style="display:flex;justify-content:center;gap:12px;margin-top:0.85rem">
+    <a href="https://github.com/Shilpa-itnal" target="_blank" style="color:var(--t3);font-size:12px;text-decoration:none">GitHub</a>
+    <span style="color:var(--t3)">·</span>
+    <a href="https://linkedin.com/in/shilpa-itnal-7798a530b" target="_blank" style="color:var(--t3);font-size:12px;text-decoration:none">LinkedIn</a>
+    <span style="color:var(--t3)">·</span>
+    <a href="mailto:shilpaitnal897@gmail.com" style="color:var(--t3);font-size:12px;text-decoration:none">Email</a>
+  </div>
+</footer>
+
+<script>
+const cur=document.getElementById("cursor"),ring=document.getElementById("cursor-ring");
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener("mousemove",e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+"px";cur.style.top=my+"px"});
+(function tick(){rx+=(mx-rx)*0.16;ry+=(my-ry)*0.16;ring.style.left=rx+"px";ring.style.top=ry+"px";requestAnimationFrame(tick)})();
+document.querySelectorAll("a,button,.proj,.ct-card").forEach(el=>{
+  el.addEventListener("mouseenter",()=>{ring.style.width="55px";ring.style.height="55px";ring.style.borderColor="rgba(56,189,248,0.8)"});
+  el.addEventListener("mouseleave",()=>{ring.style.width="38px";ring.style.height="38px";ring.style.borderColor="rgba(56,189,248,0.5)"});
+});
+window.addEventListener("scroll",()=>document.getElementById("nav").classList.toggle("scrolled",scrollY>50));
+const items=["Power BI","SQL","Python","Machine Learning","Data Analysis","Flask","Tableau","Excel","LSTM","RFM Analysis","KPI Dashboards","Fraud Detection","NLP","GitHub"];
+const mq=document.getElementById("mq");
+[...items,...items].forEach(t=>{const d=document.createElement("div");d.className="mq-item";d.innerHTML='<span class="mq-dot"></span>'+t;mq.appendChild(d)});
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(!e.isIntersecting)return;
+    e.target.classList.add("in");
+    e.target.querySelectorAll(".sk-fill").forEach(f=>{setTimeout(()=>{f.style.width=f.dataset.w+"%"},200)});
+    e.target.querySelectorAll("[data-t]").forEach(el=>{
+      const t=+el.dataset.t;let c=0;
+      const iv=setInterval(()=>{c=Math.min(c+Math.ceil(t/35),t);el.textContent=c+(t>=10?"+":"");if(c>=t)clearInterval(iv)},28);
+    });
+  });
+},{threshold:0.1});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
